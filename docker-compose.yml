@@ -1,0 +1,25 @@
+
+services:
+  controller:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    networks:
+      - dstms-net
+
+  node:
+    build: ./node
+    deploy:
+      replicas: 5 # Spawn 5 nodes to demonstrate the topology changes
+    environment:
+      - SERVER_URL=http://controller:3000
+    depends_on:
+      - controller
+    networks:
+      - dstms-net
+
+networks:
+  dstms-net:
+    driver: bridge

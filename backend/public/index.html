@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Serverless Topology Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dynamic Serverless Topology Management System</h1>
+            <p>AI-based topology optimization reacting to latency, load, and edge count.</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="panel network-panel">
+                <h2>Network Topology Visualization</h2>
+                <div id="mynetwork"></div>
+            </div>
+
+            <div class="panel metrics-panel">
+                <h2>System Metrics</h2>
+                <div class="metric-card active-topology">
+                    <h3>Active Topology</h3>
+                    <div id="activeTopology" class="value highlight">Star</div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Nodes Online</h3>
+                    <div id="nodeCount" class="value">0</div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Average Latency</h3>
+                    <div class="value"><span id="avgLatency">0</span> ms</div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Max Node Load</h3>
+                    <div class="value"><span id="maxLoad">0</span>%</div>
+                </div>
+
+                <div class="metric-card ai-score">
+                    <h3>AI Optimization Score</h3>
+                    <div class="value"><span id="aiScore">0.00</span></div>
+                    <div class="formula-hint">score = 0.5 * avgLatency + 0.3 * maxLoad + 0.2 * edgeCount</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
